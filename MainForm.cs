@@ -19,6 +19,14 @@ internal sealed class MainForm : Form
     private readonly TextBox ceviriMetni = MetinKutusu("CeviriMetni", "Çeviri sonucu", saltOkunur: true);
     private readonly Label baytSayaci = new() { AutoSize = true, Anchor = AnchorStyles.Left };
     private readonly Label durum = new() { Name = "Durum", AutoSize = true, Anchor = AnchorStyles.Left };
+    private readonly Button dilleriDegistir = new()
+    {
+        Name = "DilleriDegistir", Text = "Dilleri değiştir", AutoSize = true
+    };
+    private readonly Button kopyala = new()
+    {
+        Name = "Kopyala", Text = "Sonucu kopyala", AutoSize = true, Enabled = false
+    };
     private readonly Button cevir = new()
     {
         Name = "Cevir",
@@ -50,13 +58,21 @@ internal sealed class MainForm : Form
         kaynakDil.SelectedIndex = 0;
         hedefDil.SelectedIndex = 1;
         kaynakMetin.PlaceholderText = "Metni buraya yazın veya yapıştırın.";
-        kaynakMetin.TextChanged += (_, _) => SayaciGuncelle();
+        kaynakMetin.TextChanged += (_, _) =>
+        {
+            SayaciGuncelle();
+            GirdiDegisti();
+        };
+        kaynakDil.SelectedIndexChanged += (_, _) => GirdiDegisti();
+        hedefDil.SelectedIndexChanged += (_, _) => GirdiDegisti();
         cevir.FlatAppearance.BorderSize = 0;
         cevir.Click += async (_, _) => await CevirAsync();
+        dilleriDegistir.Click += (_, _) => DilleriDegistir();
+        kopyala.Click += (_, _) => SonucuKopyala();
 
         YerlesimiKur();
         SayaciGuncelle();
-        DurumYaz("Türkçe → İngilizce");
+        GirdiDegisti();
         ActiveControl = kaynakMetin;
     }
 
@@ -117,6 +133,8 @@ internal sealed class MainForm : Form
             WrapContents = false,
             Margin = new Padding(0, 4, 3, 2)
         };
+        islemler.Controls.Add(dilleriDegistir);
+        islemler.Controls.Add(kopyala);
         islemler.Controls.Add(cevir);
         izgara.Controls.Add(islemler, 1, 5);
 
@@ -164,9 +182,40 @@ internal sealed class MainForm : Form
     private void BeklemeDurumu(bool bekliyor)
     {
         cevir.Enabled = !bekliyor;
+        dilleriDegistir.Enabled = !bekliyor;
+        kopyala.Enabled = !bekliyor && ceviriMetni.TextLength > 0;
         kaynakDil.Enabled = !bekliyor;
         hedefDil.Enabled = !bekliyor;
         kaynakMetin.ReadOnly = bekliyor;
+    }
+
+    private void GirdiDegisti()
+    {
+        ceviriMetni.Clear();
+        kopyala.Enabled = false;
+        DurumYaz($"{kaynakDil.SelectedItem} → {hedefDil.SelectedItem}");
+    }
+
+    private void DilleriDegistir()
+    {
+        string sonuc = ceviriMetni.Text;
+        (kaynakDil.SelectedIndex, hedefDil.SelectedIndex) = (hedefDil.SelectedIndex, kaynakDil.SelectedIndex);
+        if (sonuc.Length > 0)
+            kaynakMetin.Text = sonuc;
+        kaynakMetin.Focus();
+    }
+
+    private void SonucuKopyala()
+    {
+        try
+        {
+            Clipboard.SetText(ceviriMetni.Text);
+            DurumYaz("Çeviri panoya kopyalandı.");
+        }
+        catch (System.Runtime.InteropServices.ExternalException)
+        {
+            DurumYaz("Panoya erişilemedi. Tekrar deneyin.", renk: Color.FromArgb(164, 35, 42));
+        }
     }
 
     private void SayaciGuncelle()

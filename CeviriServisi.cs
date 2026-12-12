@@ -22,7 +22,7 @@ internal sealed class CeviriServisi(HttpClient istemci)
             throw new CeviriHatasi("Kaynak dil ve hedef dil farklı olmalı.");
 
         if (MetinBoyutu(metin) > BaytSiniri)
-            throw new CeviriHatasi($"Metni {BaytSiniri} UTF-8 baytın altına indirin.");
+            throw new CeviriHatasi($"Metin en fazla {BaytSiniri} UTF-8 bayt olabilir.");
 
         string sorgu = Uri.EscapeDataString(metin);
         string dilCifti = Uri.EscapeDataString($"{kaynakDil}|{hedefDil}");
