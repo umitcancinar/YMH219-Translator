@@ -122,9 +122,6 @@ internal sealed class MainForm : Form
         izgara.Controls.Add(kaynakMetin, 0, 4);
         izgara.Controls.Add(ceviriMetni, 1, 4);
 
-        baytSayaci.Margin = new Padding(0, 7, 6, 4);
-        izgara.Controls.Add(baytSayaci, 0, 5);
-
         var islemler = new FlowLayoutPanel
         {
             AutoSize = true,
@@ -136,7 +133,19 @@ internal sealed class MainForm : Form
         islemler.Controls.Add(dilleriDegistir);
         islemler.Controls.Add(kopyala);
         islemler.Controls.Add(cevir);
-        izgara.Controls.Add(islemler, 1, 5);
+
+        var altSatir = new TableLayoutPanel
+        {
+            ColumnCount = 2, RowCount = 1, AutoSize = true, Dock = DockStyle.Fill,
+            Margin = Padding.Empty
+        };
+        altSatir.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        altSatir.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        baytSayaci.Margin = new Padding(0, 7, 6, 4);
+        altSatir.Controls.Add(baytSayaci, 0, 0);
+        altSatir.Controls.Add(islemler, 1, 0);
+        izgara.Controls.Add(altSatir, 0, 5);
+        izgara.SetColumnSpan(altSatir, 2);
 
         durum.Margin = new Padding(0, 9, 0, 1);
         izgara.Controls.Add(durum, 0, 6);
