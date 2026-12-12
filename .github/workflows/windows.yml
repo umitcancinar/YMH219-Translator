@@ -22,7 +22,7 @@ jobs:
       - name: Çeviri ve hata ekranlarını çalıştır
         run: dotnet run --project tests/YMH219.Translator.Smoke -c Release --no-build -- TestResults
       - name: Ekran görüntülerini sakla
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: windows-ekran-goruntuleri
           path: TestResults/*.png
