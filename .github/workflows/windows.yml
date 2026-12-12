@@ -1,0 +1,29 @@
+name: Windows doğrulaması
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - name: Solution dosyasını derle
+        run: dotnet build YMH219-Translator.sln -c Release
+      - name: Çeviri ve hata ekranlarını çalıştır
+        run: dotnet run --project tests/YMH219.Translator.Smoke -c Release --no-build -- TestResults
+      - name: Ekran görüntülerini sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-ekran-goruntuleri
+          path: TestResults/*.png
+          if-no-files-found: error

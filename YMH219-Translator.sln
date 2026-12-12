@@ -5,6 +5,10 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YMH219-Translator", "YMH219-Translator.csproj", "{52742C6B-0BCA-41D8-81E4-348BA4E8606B}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YMH219.Translator.Smoke", "tests\YMH219.Translator.Smoke\YMH219.Translator.Smoke.csproj", "{129A4785-4C90-444D-A379-27C44E912006}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,8 +31,23 @@ Global
 		{52742C6B-0BCA-41D8-81E4-348BA4E8606B}.Release|x64.Build.0 = Release|Any CPU
 		{52742C6B-0BCA-41D8-81E4-348BA4E8606B}.Release|x86.ActiveCfg = Release|Any CPU
 		{52742C6B-0BCA-41D8-81E4-348BA4E8606B}.Release|x86.Build.0 = Release|Any CPU
+		{129A4785-4C90-444D-A379-27C44E912006}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{129A4785-4C90-444D-A379-27C44E912006}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{129A4785-4C90-444D-A379-27C44E912006}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{129A4785-4C90-444D-A379-27C44E912006}.Debug|x64.Build.0 = Debug|Any CPU
+		{129A4785-4C90-444D-A379-27C44E912006}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{129A4785-4C90-444D-A379-27C44E912006}.Debug|x86.Build.0 = Debug|Any CPU
+		{129A4785-4C90-444D-A379-27C44E912006}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{129A4785-4C90-444D-A379-27C44E912006}.Release|Any CPU.Build.0 = Release|Any CPU
+		{129A4785-4C90-444D-A379-27C44E912006}.Release|x64.ActiveCfg = Release|Any CPU
+		{129A4785-4C90-444D-A379-27C44E912006}.Release|x64.Build.0 = Release|Any CPU
+		{129A4785-4C90-444D-A379-27C44E912006}.Release|x86.ActiveCfg = Release|Any CPU
+		{129A4785-4C90-444D-A379-27C44E912006}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{129A4785-4C90-444D-A379-27C44E912006} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal
