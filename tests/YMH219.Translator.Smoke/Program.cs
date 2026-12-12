@@ -9,7 +9,9 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        ApplicationConfiguration.Initialize();
+        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+        Application.EnableVisualStyles();
+        Application.SetCompatibleTextRenderingDefault(false);
         string klasor = args.Length == 1 ? args[0] : "TestResults";
         using var sunucu = new DenemeSunucusu();
         using var istemci = new HttpClient(sunucu) { Timeout = TimeSpan.FromSeconds(8) };
