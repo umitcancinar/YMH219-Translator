@@ -6,6 +6,7 @@ internal static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        Application.Run(new Form { Text = "Çok Dilli Çeviri" });
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(12) };
+        Application.Run(new MainForm(new CeviriServisi(http)));
     }
 }
